@@ -20,7 +20,7 @@ test("CBT client delegates start, save and submit to server RPCs", async () => {
 });
 
 test("security migration removes browser access to answer keys and answers", async () => {
-  const sql = await read("../supabase/migrations/20261109000100_secure_cbt_answer_keys.sql");
+  const sql = await read("../supabase/migrations/20261110105023_secure_cbt_answer_keys.sql");
   assert.match(sql, /REVOKE SELECT ON TABLE public\.question_options FROM PUBLIC, anon, authenticated/i);
   assert.match(sql, /GRANT SELECT \(id, question_id, option_key, option_text\)[\s\S]*?TO anon, authenticated/i);
   assert.match(sql, /REVOKE SELECT \(is_correct\) ON TABLE public\.question_options FROM PUBLIC, anon, authenticated/i);
@@ -29,7 +29,7 @@ test("security migration removes browser access to answer keys and answers", asy
 });
 
 test("corrections RPC requires authentication and a completed attempt owned by caller", async () => {
-  const sql = await read("../supabase/migrations/20261109000100_secure_cbt_answer_keys.sql");
+  const sql = await read("../supabase/migrations/20261110105023_secure_cbt_answer_keys.sql");
   assert.match(sql, /IF auth\.uid\(\) IS NULL THEN[\s\S]*?AUTH_REQUIRED/i);
   assert.match(sql, /a\.id = p_attempt_id[\s\S]*?a\.user_id = auth\.uid\(\)[\s\S]*?a\.completed = true/i);
   assert.match(sql, /REVOKE ALL ON FUNCTION public\.get_attempt_corrections\(uuid\) FROM PUBLIC, anon/i);
@@ -37,7 +37,7 @@ test("corrections RPC requires authentication and a completed attempt owned by c
 });
 
 test("corrections include every attempt question, including unanswered questions", async () => {
-  const sql = await read("../supabase/migrations/20261109000100_secure_cbt_answer_keys.sql");
+  const sql = await read("../supabase/migrations/20261110105023_secure_cbt_answer_keys.sql");
   assert.match(sql, /FROM public\.exam_attempt_questions aq[\s\S]*?LEFT JOIN public\.attempt_answers aa/i);
   assert.match(sql, /'selected_option_id', aa\.selected_option_id/i);
   assert.match(sql, /'is_correct', coalesce\(aa\.is_correct, false\)/i);
