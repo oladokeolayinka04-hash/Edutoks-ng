@@ -921,3 +921,21 @@ main>.panel{border-color:rgba(183,255,220,.11);background:linear-gradient(155deg
   #root nav.app-nav .nav-create svg{width:27px!important;height:27px!important;stroke-width:3!important;color:#111!important}
   #root nav.app-nav .nav-create:active{transform:scale(.95)!important}
 }
+
+/* TikTok-like full-screen community chrome: category/search bar at top, five actions at bottom */
+@media(max-width:600px){
+  .app:has(.social-feed-screen)>header{display:none!important}
+  .app:has(.social-feed-screen) main{padding-top:0!important}
+  .social-feed-screen{margin:0 -18px 0!important;min-height:calc(100dvh - 82px - env(safe-area-inset-bottom))!important}
+  .social-feed-screen .tiktok-top-tabs{
+    position:fixed!important;top:env(safe-area-inset-top,0px)!important;left:0!important;right:0!important;
+    z-index:120!important;height:58px!important;margin:0!important;padding:0 14px!important;
+    justify-content:flex-start!important;gap:clamp(12px,3.3vw,22px)!important;
+    background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,.24))!important;
+    backdrop-filter:blur(8px)!important;
+  }
+  .social-feed-screen .tiktok-top-tabs>button:not(.tiktok-search){font-size:clamp(12px,3.5vw,16px)!important}
+  .social-feed-screen .tiktok-top-tabs .tiktok-search{margin-left:auto!important;padding:5px!important}
+  .social-feed-screen .tiktok-feed{padding-top:58px!important}
+  .app:has(.social-feed-screen) nav.app-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:130!important}
+}
